@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bismar Sportswear | Toptan Spor Giyim Kataloğu</title>
+<meta name="description" content="Bismar Sportswear toptan spor giyim kataloğu. Fiyatları görün, ürünleri sipariş listenize ekleyin ve WhatsApp'tan tek mesajla sipariş verin.">
+<meta name="theme-color" content="#0f1624">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Bismar Sportswear | Toptan Spor Giyim">
+<meta property="og:description" content="Güncel toptan spor giyim kataloğu. Fiyatları görün, WhatsApp'tan sipariş verin.">
+<!-- Siteyi yayınladıktan sonra bu adresi kendi adresinle değiştir -->
+<meta property="og:image" content="https://kageyoshi95.github.io/bismar/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Bismar Sportswear","description":"Toptan spor giyim kataloğu"}
+</script>
+<script>
+  try { document.documentElement.setAttribute("data-theme", localStorage.getItem("tema") || "koyu"); }
+  catch (e) { document.documentElement.setAttribute("data-theme", "koyu"); }
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="ust">
+  <a class="logo" href="#" aria-label="Bismar Sportswear ana sayfa">
+    <svg class="logo-svg" viewBox="0 0 66 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="4" y1="6" x2="62" y2="58">
+          <stop offset="0" stop-color="#e6d3a8"/>
+          <stop offset="1" stop-color="#7f9cc7"/>
+        </linearGradient>
+      </defs>
+      <g fill="none" stroke="url(#lg)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 14H21A9 9 0 0 1 21 32H8M21 32A9 9 0 0 1 21 50H8M8 14V50"/>
+        <path d="M38 50V14L48 34L58 14V50"/>
+      </g>
+    </svg>
+    <span class="logo-yazi">
+      <span class="logo-ana" id="marka">BISMAR</span>
+      <span class="logo-alt" id="altyazi">Sportswear</span>
+    </span>
+  </a>
+  <nav class="menu">
+    <a class="menu-link" href="#katalog">Katalog</a>
+    <a class="menu-link" href="#iletisim">İletişim</a>
+    <button id="liste-ac" class="liste-btn" type="button">Sipariş Listesi <span class="rozet" data-sayac>0</span></button>
+    <button id="tema" class="ikon-btn" type="button" aria-label="Temayı değiştir" title="Koyu / açık tema">Tema</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="ust-etiket">Toptan Spor Giyim</p>
+    <h1 id="slogan">Sade çizgiler. Güçlü duruş.</h1>
+    <p class="hero-metin">Güncel ürünlerimizi ve toptan fiyatlarımızı inceleyin. Beğendiklerinizi listenize ekleyin, tek mesajla sipariş verin.</p>
+    <a class="btn" href="#katalog">Kataloğu Gör</a>
+  </section>
+
+  <section id="katalog" class="katalog">
+    <div class="katalog-bas">
+      <h2>Katalog</h2>
+      <div class="araclar">
+        <input id="ara" type="search" placeholder="Ürün ara..." aria-label="Ürün ara">
+        <select id="sirala" aria-label="Sırala">
+          <option value="varsayilan">Sırala: Varsayılan</option>
+          <option value="artan">Fiyat: Düşükten yükseğe</option>
+          <option value="azalan">Fiyat: Yüksekten düşüğe</option>
+        </select>
+      </div>
+    </div>
+    <div id="filtreler" class="filtreler" role="tablist"></div>
+    <div id="liste" class="liste"></div>
+    <p id="bos" class="bos" hidden>Aramanıza uygun ürün bulunamadı.</p>
+  </section>
+
+  <section id="iletisim" class="iletisim">
+    <h2>İletişim</h2>
+    <p>Sipariş ve fiyat bilgisi için bize yazın.</p>
+    <div class="iletisim-btn">
+      <a id="wa-genel" class="btn" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="ig" class="btn btn-ikincil" href="#" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </section>
+</main>
+
+<footer class="alt">
+  <span id="alt-marka"></span>
+  <span>Tüm hakları saklıdır.</span>
+</footer>
+
+<nav class="alt-menu" aria-label="Hızlı menü">
+  <a href="#katalog">Katalog</a>
+  <button id="liste-ac-m" type="button">Liste <span class="rozet" data-sayac>0</span></button>
+  <a id="wa-alt" href="#" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog id="detay" aria-labelledby="d-ad">
+  <button class="kapat" id="kapat" type="button" aria-label="Kapat">✕</button>
+  <div class="d-icerik">
+    <div id="d-gorsel" class="d-gorsel"></div>
+    <div class="d-bilgi">
+      <p id="d-kat" class="ust-etiket"></p>
+      <h3 id="d-ad"></h3>
+      <p id="d-fiyat" class="fiyat"></p>
+      <p id="d-acik"></p>
+      <ul id="d-oz" class="oz"></ul>
+      <p class="mini">Beden seç</p>
+      <div id="d-bed" class="bedenler"></div>
+      <p id="d-paket" class="paket"></p>
+      <div class="adet-satir">
+        <div class="adet" aria-label="Adet">
+          <button type="button" id="d-eksi" aria-label="Azalt">−</button>
+          <input id="d-adet" type="number" min="1" max="999" value="1" inputmode="numeric" aria-label="Adet">
+          <button type="button" id="d-arti" aria-label="Artır">+</button>
+        </div>
+        <button id="d-ekle" class="btn" type="button">Listeye Ekle</button>
+      </div>
+      <a id="d-wa" class="btn btn-ikincil blok" href="#" target="_blank" rel="noopener">Sadece Bu Ürünü WhatsApp'tan Sor</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="siparis" aria-labelledby="s-baslik">
+  <button class="kapat" id="s-kapat" type="button" aria-label="Kapat">✕</button>
+  <div class="s-icerik">
+    <h3 id="s-baslik">Sipariş Listesi</h3>
+    <div id="s-liste"></div>
+    <p id="s-bos" class="bos" hidden>Listeniz boş. Katalogdan ürün ekleyin.</p>
+    <div id="s-alt" class="s-alt">
+      <p id="s-toplam" class="paket"></p>
+      <a id="s-wa" class="btn blok" href="#" target="_blank" rel="noopener">Listeyi WhatsApp ile Gönder</a>
+      <button id="s-temizle" class="metin-btn" type="button">Listeyi temizle</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="urunler.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

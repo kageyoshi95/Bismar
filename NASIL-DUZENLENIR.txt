@@ -1,0 +1,21 @@
+BISMAR SPORTSWEAR - NASIL DÜZENLENİR?
+
+1) Siteyi görmek: index.html dosyasına çift tıkla, tarayıcıda açılır.
+2) Her şeyi urunler.js dosyasından değiştirirsin (Not Defteri ile aç).
+   - Marka adı, WhatsApp numarası, Instagram: en üstteki AYARLAR kısmı.
+   - Yeni ürün: bir { ... }, bloğunu kopyala, yapıştır, içindekileri değiştir.
+   - Fiyat değiştirmek: "fiyat" satırını düzelt.
+   - Ürün silmek: o { ... }, bloğunun tamamını sil.
+   - Virgülleri ve tırnakları silme.
+3) Fotoğraf eklemek: "foto" klasörü aç, resmi içine koy,
+   urunler.js'de   foto: "foto/pantolon.jpg",   yaz.
+   (Fotoğraflar çok büyük olmasın, 200-400 KB yeter.)
+4) Kaydet, tarayıcıda F5 ile yenile.
+
+--- YENİ (v2) ---
+- Ürün detayında beden seç, adet belirle, "Listeye Ekle" de. Sağ üstteki
+  "Sipariş Listesi" (telefonda alttaki "Liste") tüm seçimleri tek WhatsApp
+  mesajı olarak gönderir. Liste tarayıcıda saklanır.
+- index.html içinde og:image adresindeki "kageyoshi95.github.io/bismar"
+  kısmını, siteyi yayınladıktan sonra kendi adresinle değiştir.
+- Sıralama için fiyatın sayı içermesi yeterli (örn. "450 ₺" veya "1.250 ₺").
