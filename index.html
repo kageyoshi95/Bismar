@@ -21,6 +21,7 @@
   try { document.documentElement.setAttribute("data-theme", localStorage.getItem("tema") || "koyu"); }
   catch (e) { document.documentElement.setAttribute("data-theme", "koyu"); }
 </script>
+<style>.logo-img{height:34px;width:auto;flex:none}[data-theme="koyu"] .logo-acik,[data-theme="acik"] .logo-koyu{display:none}</style>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
