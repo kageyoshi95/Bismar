@@ -1,0 +1,16 @@
+{
+  "name": "blackjack",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Jetonla oynanan blackjack (bota karşı, online mod yolda)",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "pg": "^8.11.0"
+  }
+}
