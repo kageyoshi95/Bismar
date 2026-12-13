@@ -1,19 +1,17 @@
 :root {
-  --bg: #0a0a0a;
-  --felt: #111112;
-  --felt-dark: #0b0b0c;
-  --panel: #131314;
-  --line: #2c2c30;
-  --text: #f2f2f0;
-  --muted: #9a9aa0;
-  --gold: #e5483d;
-  --on-accent: #140403;
+  --bg: #0d1512;
+  --felt: #0f5132;
+  --felt-dark: #0a3a24;
+  --panel: #16231d;
+  --line: #2a3d34;
+  --text: #eef3ef;
+  --muted: #93a79b;
+  --gold: #f2c14e;
   --green: #3ecf8e;
   --red: #ef6461;
   --blue: #5aa9e6;
-  --back1: #2b2b2f;
-  --back2: #212125;
-  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --back1: #1d4f91;
+  --back2: #173f75;
 }
 
 * { box-sizing: border-box; }
@@ -21,9 +19,9 @@
 html, body { margin: 0; }
 
 body {
-  background: var(--bg);
+  background: radial-gradient(circle at 50% 0%, #15251d 0%, var(--bg) 60%);
   color: var(--text);
-  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   min-height: 100vh;
 }
 
@@ -39,7 +37,7 @@ body {
   gap: 12px;
   padding: 12px 20px;
   border-bottom: 1px solid var(--line);
-  background: rgba(10, 10, 10, 0.88);
+  background: rgba(10, 18, 14, 0.8);
   position: sticky;
   top: 0;
   z-index: 5;
@@ -48,9 +46,8 @@ body {
 .brand {
   background: none;
   border: 0;
-  color: var(--text);
-  font-family: var(--serif);
-  font-size: 1.4rem;
+  color: var(--gold);
+  font-size: 1.25rem;
   font-weight: 700;
   cursor: pointer;
   padding: 0;
@@ -66,7 +63,7 @@ body {
 .user-chip.chips { color: var(--gold); font-weight: 600; }
 
 main { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
-h1 { margin: 0 0 16px; font-size: 1.7rem; font-family: var(--serif); }
+h1 { margin: 0 0 16px; font-size: 1.6rem; }
 
 /* Butonlar */
 .btn {
@@ -79,55 +76,37 @@ h1 { margin: 0 0 16px; font-size: 1.7rem; font-family: var(--serif); }
   cursor: pointer;
   transition: transform 0.08s, background 0.15s, opacity 0.15s;
 }
-.btn:hover:not(:disabled) { background: #1d1d20; }
+.btn:hover:not(:disabled) { background: #1e3128; }
 .btn:active:not(:disabled) { transform: scale(0.97); }
 .btn:disabled { opacity: 0.35; cursor: not-allowed; }
-.btn.primary { background: var(--gold); color: var(--on-accent); border-color: var(--gold); font-weight: 700; }
+.btn.primary { background: var(--gold); color: #1a1405; border-color: var(--gold); font-weight: 700; }
 .btn.primary:hover:not(:disabled) { background: var(--gold); filter: brightness(1.12); }
 .btn.ghost { background: transparent; }
 .btn.small { padding: 6px 12px; font-size: 0.85rem; }
 
 /* Giriş */
-#view-login { min-height: calc(100vh - 140px); display: flex; align-items: center; justify-content: center; }
 .login-card {
-  width: 100%;
-  max-width: 340px;
-  margin: 0 auto;
+  max-width: 380px;
+  margin: 8vh auto 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  position: relative;
-  z-index: 1;
+  gap: 12px;
 }
-.login-brand { text-align: center; margin-bottom: 18px; }
-.login-suits { color: var(--gold); letter-spacing: 8px; font-size: 1.3rem; margin-bottom: 6px; }
-.login-card h1 { margin: 0; font-size: 3.2rem; line-height: 1.05; letter-spacing: -0.5px; }
+.login-card h1 { margin: 0; }
 .login-card p { margin: 0; }
-.login-card .muted.lead { text-align: center; font-size: 0.9rem; }
-.login-card label { font-size: 0.72rem; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); }
-.login-card .field { display: flex; flex-direction: column; gap: 2px; }
 .login-card input {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid #3a3a3e;
-  border-radius: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
   color: var(--text);
-  padding: 10px 0;
-  font-size: 1.05rem;
+  padding: 12px 14px;
+  font-size: 1rem;
 }
-.login-card input::placeholder { color: #76767c; }
-.login-card input:focus { outline: none; border-bottom-color: var(--gold); }
-.login-card .btn.primary { background: #c8372d; border-color: #c8372d; color: #fff; border-radius: 4px; padding: 13px; font-size: 1rem; }
-.login-card .btn:not(.primary) { background: transparent; border: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; padding: 8px; }
-.login-card .btn:not(.primary):hover:not(:disabled) { background: transparent; color: var(--text); }
-.login-art { position: fixed; pointer-events: none; z-index: 0; }
-.login-art.tr { right: -40px; top: 40px; width: 400px; }
-.login-art.bl { left: -30px; bottom: -30px; width: 380px; }
-@media (max-width: 860px) {
-  .login-art { opacity: 0.55; }
-  .login-art.tr { width: 220px; right: -50px; top: 56px; }
-  .login-art.bl { width: 210px; left: -40px; }
-}
+.login-card input:focus { outline: 2px solid var(--gold); border-color: transparent; }
 .error { color: var(--red); font-size: 0.85rem; min-height: 1.1em; }
 
 /* Ana sayfa */
@@ -155,9 +134,8 @@ h1 { margin: 0 0 16px; font-size: 1.7rem; font-family: var(--serif); }
   position: absolute;
   top: 14px;
   right: 14px;
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--gold);
+  background: var(--blue);
+  color: #06121c;
   font-size: 0.72rem;
   font-weight: 700;
   padding: 3px 9px;
@@ -187,8 +165,8 @@ h1 { margin: 0 0 16px; font-size: 1.7rem; font-family: var(--serif); }
 /* Masa */
 .table {
   background: radial-gradient(ellipse at 50% 30%, var(--felt) 0%, var(--felt-dark) 100%);
-  border: 1px solid var(--line);
-  border-radius: 24px;
+  border: 6px solid #3b2a17;
+  border-radius: 28px;
   padding: 20px 16px 24px;
   display: flex;
   flex-direction: column;
@@ -350,7 +328,7 @@ h1 { margin: 0 0 16px; font-size: 1.7rem; font-family: var(--serif); }
   z-index: 20;
   max-width: 90vw;
 }
-.login-card .btn-row { justify-content: stretch; flex-direction: column; }
+.login-card .btn-row { justify-content: stretch; }
 .login-card .btn-row .btn { flex: 1; }
 
 /* Online lobi ve masa */
@@ -526,6 +504,3 @@ h1 { margin: 0 0 16px; font-size: 1.7rem; font-family: var(--serif); }
   .r-board { --cw: calc((100vw - 48px) / 3); --ch: 38px; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(19, var(--ch)); width: 100%; }
   .r-cell { grid-column: var(--vc); grid-row: var(--vr); }
 }
-
-/* Ana menü ikonları */
-.mode-icon svg { width: 34px; height: 34px; stroke: var(--gold); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }

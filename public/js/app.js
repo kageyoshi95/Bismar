@@ -25,7 +25,6 @@
   };
 
   const THEME_PRESETS = {
-    noir: { name: 'Siyah', felt: '#111112', accent: '#e5483d', back: '#2b2b2f' },
     classic: { name: 'Klasik', felt: '#0f5132', accent: '#f2c14e', back: '#1d4f91' },
     midnight: { name: 'Gece', felt: '#1b2a5c', accent: '#7cc4ff', back: '#8e44ad' },
     burgundy: { name: 'Bordo', felt: '#6b1d2a', accent: '#f2c14e', back: '#2b2b2b' },
@@ -77,24 +76,13 @@
     return '#' + parts.map((v) => v.toString(16).padStart(2, '0')).join('');
   }
 
-  // Vurgu renginin üstüne siyah mı beyaz mı yazı okunur (WCAG kontrastı)
-  function onAccent(hex) {
-    const n = parseInt(hex.slice(1), 16);
-    const lin = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => {
-      v /= 255;
-      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-    });
-    const L = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
-    return (L + 0.05) / 0.05 > 1.05 / (L + 0.05) ? '#140403' : '#ffffff';
-  }
-
   function themeFromPreset(key) {
     const p = THEME_PRESETS[key];
     return { preset: key, felt: p.felt, accent: p.accent, back: p.back };
   }
 
   function getTheme() {
-    return (state.user && state.user.theme) || themeFromPreset('noir');
+    return (state.user && state.user.theme) || themeFromPreset('classic');
   }
 
   function applyTheme(t) {
@@ -102,7 +90,6 @@
     s.setProperty('--felt', t.felt);
     s.setProperty('--felt-dark', shade(t.felt, 0.6));
     s.setProperty('--gold', t.accent);
-    s.setProperty('--on-accent', onAccent(t.accent));
     s.setProperty('--back1', t.back);
     s.setProperty('--back2', shade(t.back, 0.75));
   }
@@ -243,7 +230,7 @@
     $('home-title').textContent = 'Hoş geldin, ' + state.user.name + '! Oyun modu seç';
     const d = $('btn-daily');
     d.classList.toggle('hidden', !state.user.dailyAvailable);
-    d.textContent = 'Günlük ' + state.user.dailyChips + ' jetonunu al';
+    d.textContent = '🎁 Günlük ' + state.user.dailyChips + ' jetonunu al';
   }
 
   function renderStats() {
@@ -965,7 +952,7 @@
     });
     $('stats-back').addEventListener('click', () => showView('home'));
     $('theme-back').addEventListener('click', () => showView('home'));
-    $('theme-reset').addEventListener('click', () => setTheme(themeFromPreset('noir')));
+    $('theme-reset').addEventListener('click', () => setTheme(themeFromPreset('classic')));
     ['th-felt', 'th-accent', 'th-back'].forEach((id) => $(id).addEventListener('input', onColorInput));
 
     $('btn-logout').addEventListener('click', async () => {
@@ -981,7 +968,7 @@
       state.user = null;
       state.round = null;
       state.bet = 0;
-      applyTheme(themeFromPreset('noir'));
+      applyTheme(themeFromPreset('classic'));
       $('login-name').value = '';
       $('login-pass').value = '';
       showView('login');
@@ -1042,7 +1029,7 @@
     });
     $('btn-deal').addEventListener('click', startRound);
     const soundBtn = $('btn-sound');
-    const paintSound = () => (soundBtn.textContent = BJSound.isMuted() ? 'Ses kapalı' : 'Ses açık');
+    const paintSound = () => (soundBtn.textContent = BJSound.isMuted() ? '🔇' : '🔊');
     paintSound();
     soundBtn.addEventListener('click', () => {
       BJSound.setMuted(!BJSound.isMuted());
